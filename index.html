@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#87c7e8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Flipville — a house-flipping tap game for James." />
+    <title>Flipville</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e07a3d'/%3E%3Crect x='14' y='13' width='4' height='13' rx='1' fill='%23f3e6c8'/%3E%3Crect x='7' y='8' width='18' height='7' rx='1.5' fill='%234a5258'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin>(function(){const o=document.createElement("link").relList;if(o&&o.supports&&o.supports("modulepreload"))return;for(const s of document.querySelectorAll('link[rel="modulepreload"]'))n(s);new MutationObserver(s=>{for(const a of s)if(a.type==="childList")for(const l of a.addedNodes)l.tagName==="LINK"&&l.rel==="modulepreload"&&n(l)}).observe(document,{childList:!0,subtree:!0});function r(s){const a={};return s.integrity&&(a.integrity=s.integrity),s.referrerPolicy&&(a.referrerPolicy=s.referrerPolicy),s.crossOrigin==="use-credentials"?a.credentials="include":s.crossOrigin==="anonymous"?a.credentials="omit":a.credentials="same-origin",a}function n(s){if(s.ep)return;s.ep=!0;const a=r(s);fetch(s.href,a)}})();const i="#241c16";function A(t,o,r,n="",s="xMidYMid meet"){return`<svg class="${n}" viewBox="0 0 ${o} ${r}" preserveAspectRatio="${s}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${t}</svg>`}function I(t){const o=t==="wave"?{l:-158,r:18}:t==="think"?{l:-78,r:16}:t==="cheer"?{l:-148,r:-142}:t==="worry"?{l:10,r:14}:{l:16,r:22},r=t==="worry"?`<path d="M86 100 Q100 94 114 100" fill="none" stroke="${i}" stroke-width="2.5" stroke-linecap="round"/>`:`<path d="M86 96 Q100 110 114 96" fill="none" stroke="${i}" stroke-width="2.6" stroke-linecap="round"/>
+         <rect x="96" y="98" width="5" height="5" rx="1" fill="#fffaf3"/>`,n=t==="worry"?`<path d="M78 66 Q86 70 94 64" fill="none" stroke="${i}" stroke-width="2.4" stroke-linecap="round"/>
+         <path d="M106 64 Q114 70 122 66" fill="none" stroke="${i}" stroke-width="2.4" stroke-linecap="round"/>`:`<path d="M78 64 Q88 60 96 64" fill="none" stroke="${i}" stroke-width="2.4" stroke-linecap="round"/>
+         <path d="M106 64 Q114 60 122 64" fill="none" stroke="${i}" stroke-width="2.4" stroke-linecap="round"/>`,s=t==="worry"?`<path d="M138 70 q6 8 0 14 q-6-6 0-14" fill="#8ecae6" stroke="${i}" stroke-width="1.4"/>`:"",a=`<path d="M80 74 Q88 68 96 74" fill="none" stroke="${i}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M106 74 Q114 68 122 74" fill="none" stroke="${i}" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="88" cy="76" r="1.6" fill="${i}"/>
+    <circle cx="114" cy="76" r="1.6" fill="${i}"/>`,l=(c,b,m,u)=>{const[w,p]=m.split(" ").map(Number);return`<g class="arm-${c}" transform="rotate(${b} ${w} ${p})">
+      <rect x="${w-8}" y="${p-4}" width="16" height="28" rx="8" fill="#f4e4cc" stroke="${i}" stroke-width="2"/>
+      <rect x="${w-6}" y="${p+18}" width="12" height="22" rx="6" fill="#f0c29a" stroke="${i}" stroke-width="2"/>
+      <circle cx="${w}" cy="${p+44}" r="8" fill="#f0c29a" stroke="${i}" stroke-width="2"/>
+      ${u?`<rect x="${w-4}" y="${p+48}" width="8" height="34" rx="3" fill="#c4a574" stroke="#5c4030" stroke-width="1.6"/>
+             <rect x="${w-18}" y="${p+44}" width="36" height="12" rx="2" fill="#4a5258" stroke="${i}" stroke-width="1.8"/>
+             <path d="M${w-18} ${p+48} h7 v5 h-7" fill="#3a4146"/>`:""}
+    </g>`};return A(`
+    <ellipse cx="100" cy="236" rx="46" ry="8" fill="#000" opacity="0.12"/>
+    ${l("l",o.l,"70 124",!1)}
+    ${l("r",o.r,"132 124",!0)}
+    <rect x="62" y="196" width="30" height="16" rx="6" fill="#5c3d2e" stroke="${i}" stroke-width="2"/>
+    <rect x="108" y="196" width="30" height="16" rx="6" fill="#5c3d2e" stroke="${i}" stroke-width="2"/>
+    <rect x="66" y="150" width="26" height="52" rx="8" fill="#6f8f72" stroke="${i}" stroke-width="2"/>
+    <rect x="108" y="150" width="26" height="52" rx="8" fill="#6f8f72" stroke="${i}" stroke-width="2"/>
+    <rect x="70" y="112" width="60" height="52" rx="10" fill="#f4e4cc" stroke="${i}" stroke-width="2"/>
+    <path d="M78 112 L88 154 L96 112" fill="#6f8f72" stroke="${i}" stroke-width="2"/>
+    <path d="M122 112 L112 154 L104 112" fill="#6f8f72" stroke="${i}" stroke-width="2"/>
+    <rect x="78" y="128" width="44" height="36" rx="6" fill="#6f8f72" stroke="${i}" stroke-width="2"/>
+    <circle cx="92" cy="142" r="3" fill="#e6c15a" stroke="${i}" stroke-width="1"/>
+    <circle cx="108" cy="142" r="3" fill="#e6c15a" stroke="${i}" stroke-width="1"/>
+    <rect x="96" y="150" width="12" height="10" rx="2" fill="#5f7d62" stroke="${i}" stroke-width="1"/>
+    <rect x="118" y="116" width="4" height="16" rx="1" fill="#e6c15a" stroke="${i}" stroke-width="1" transform="rotate(12 120 124)"/>
+    <rect x="74" y="158" width="52" height="8" rx="3" fill="#5c5346" stroke="${i}" stroke-width="1.5"/>
+    <rect x="94" y="156" width="12" height="12" rx="2" fill="#e6c15a" stroke="${i}" stroke-width="1.4"/>
+    <circle cx="68" cy="86" r="8" fill="#f0c29a" stroke="${i}" stroke-width="2"/>
+    <circle cx="132" cy="86" r="8" fill="#f0c29a" stroke="${i}" stroke-width="2"/>
+    <circle cx="100" cy="86" r="34" fill="#f0c29a" stroke="${i}" stroke-width="2.5"/>
+    <path d="M70 78 Q66 96 74 104" fill="none" stroke="#6b3e2e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M130 78 Q136 98 126 106" fill="none" stroke="#6b3e2e" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="100" cy="62" rx="32" ry="20" fill="#e07a3d" stroke="${i}" stroke-width="2.5"/>
+    <ellipse cx="100" cy="74" rx="34" ry="9" fill="#c4622e" stroke="${i}" stroke-width="2"/>
+    <path d="M78 58 Q100 48 122 58" fill="none" stroke="#a84e22" stroke-width="2"/>
+    <path d="M86 56 Q100 50 114 56" fill="none" stroke="#a84e22" stroke-width="2"/>
+    ${n}
+    ${a}
+    <path d="M96 84 q4 6 8 0" fill="none" stroke="${i}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M82 90 Q100 98 118 90 Q100 94 82 90" fill="#6b3e2e"/>
+    ${r}
+    <circle cx="78" cy="90" r="6" fill="#e8846a" opacity="0.45"/>
+    <circle cx="124" cy="90" r="6" fill="#e8846a" opacity="0.45"/>
+    <circle cx="84" cy="84" r="1.1" fill="#a86b45"/>
+    <circle cx="90" cy="82" r="1" fill="#a86b45"/>
+    <circle cx="112" cy="82" r="1" fill="#a86b45"/>
+    ${s}
+  `,200,250,"hal-svg")}function Te(t){const o='viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"';switch(t){case"roof":return`<svg ${o}><polygon points="6,20 18,8 30,20" fill="#c4653a" stroke="${i}" stroke-width="2"/><rect x="10" y="20" width="16" height="8" fill="#f4e4cc" stroke="${i}" stroke-width="2"/></svg>`;case"plumbing":return`<svg ${o}><path d="M8 10 h8 v6 h8 v8 h-6" fill="none" stroke="#3c86b5" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="26" r="3" fill="#5eb0d6" stroke="${i}"/></svg>`;case"electrical":return`<svg ${o}><path d="M18 4 L12 18 h6 l-2 14 12-16 h-7 z" fill="#f6d34d" stroke="${i}" stroke-width="2" stroke-linejoin="round"/></svg>`;case"hvac":return`<svg ${o}><rect x="5" y="11" width="26" height="16" rx="2" fill="#d5dde3" stroke="${i}" stroke-width="2"/><path d="M8 15 h20 M8 19 h20 M8 23 h20" stroke="#8aa0ad" stroke-width="2"/><rect x="15" y="6" width="6" height="6" fill="#b9c4ce" stroke="${i}" stroke-width="1.5"/></svg>`;case"windows":return`<svg ${o}><rect x="8" y="6" width="20" height="24" rx="2" fill="#b9e3f5" stroke="${i}" stroke-width="2"/><path d="M18 6 v24 M8 18 h20" stroke="#fff" stroke-width="2"/></svg>`;case"kitchen":return`<svg ${o}><rect x="6" y="8" width="24" height="20" rx="2" fill="#f4e4cc" stroke="${i}" stroke-width="2"/><path d="M6 16 h24 M14 8 v8 M22 16 v12" stroke="${i}" stroke-width="2"/></svg>`;case"bathroom":return`<svg ${o}><path d="M8 16 h20 v4 a8 8 0 0 1-16 0 v-2 h-4z" fill="#d7f3f8" stroke="${i}" stroke-width="2"/><rect x="22" y="8" width="4" height="8" fill="#cfd8dc" stroke="${i}"/></svg>`;case"flooring":return`<svg ${o}><path d="M6 26 L18 8 L30 26 Z" fill="#c48a5a" stroke="${i}" stroke-width="2"/><path d="M18 8 v18 M10 22 h16" stroke="${i}" stroke-width="1.5"/></svg>`;case"paint":return`<svg ${o}><path d="M8 22 c4 6 16 6 20 0 V10 H8z" fill="#d4574e" stroke="${i}" stroke-width="2"/><rect x="14" y="6" width="8" height="6" fill="#f4e4cc" stroke="${i}"/></svg>`;case"yard":return`<svg ${o}><path d="M4 26 Q18 8 32 26" fill="#7fba5a" stroke="${i}" stroke-width="2"/><circle cx="12" cy="20" r="2" fill="#e25b5b"/><circle cx="22" cy="16" r="2" fill="#f6d34d"/></svg>`}}const g=188;function Ie(t){return t==="ranch"?{bx:46,by:118,bw:268,bh:70,roof:"32,122 180,70 328,122",wins:[[62,136,34,24],[108,136,34,24],[214,136,34,24],[260,136,34,24]],door:[164,138,32,50],chimney:[262,84],hvac:[18,166],porch:!1}:t==="colonial"?{bx:96,by:74,bw:168,bh:114,roof:"78,78 180,26 282,78",wins:[[114,92,28,24],[214,92,28,24],[114,132,28,24],[214,132,28,24]],door:[162,140,36,48],chimney:[230,36],hvac:[274,166],porch:!0}:t==="cottage"?{bx:78,by:102,bw:204,bh:86,roof:"58,108 180,46 302,108",wins:[[100,128,32,26],[228,128,32,26]],door:[164,140,32,48],chimney:[236,62],hvac:[292,166],porch:!0,dormer:[164,70]}:t==="estate"?{bx:36,by:96,bw:288,bh:92,roof:"20,100 180,40 340,100",wins:[[58,118,30,26],[100,118,30,26],[230,118,30,26],[274,118,30,26]],door:[164,128,34,60],chimney:[286,52],hvac:[8,166],porch:!1,columns:!0}:{bx:116,by:86,bw:128,bh:102,roof:"98,92 180,34 262,92",wins:[[132,106,30,24],[198,106,30,24]],door:[164,140,32,48],chimney:[214,42],hvac:[252,166],porch:!0}}const Se={mill:"#a39884",ranch:"#b3a890",colonial:"#9c9588",cottage:"#b5a890",estate:"#c8bfb0"};function Re(t,o,r,n,s,a,l){if(!s)return`<g><rect x="${t}" y="${o}" width="${r}" height="${n}" fill="#c4a574" stroke="${i}" stroke-width="2"/>
+      <path d="M${t+2} ${o+2} L${t+r-2} ${o+n-2} M${t+r-2} ${o+2} L${t+2} ${o+n-2}" stroke="#8a6844" stroke-width="2"/></g>`;const c=a?"#ffe1a3":"#b7e2f6",b=l?`<rect x="${t-1}" y="${o+n}" width="${r+2}" height="5" fill="#6f8f55" stroke="${i}" stroke-width="1"/>
+       <circle cx="${t+4}" cy="${o+n}" r="3" fill="#7fba5a"/>
+       <circle cx="${t+r/2}" cy="${o+n-1}" r="3" fill="#e25b5b"/>
+       <circle cx="${t+r-4}" cy="${o+n}" r="3" fill="#f2d16b"/>`:"";return`<g><rect x="${t}" y="${o}" width="${r}" height="${n}" fill="${c}" stroke="${i}" stroke-width="2"/>
+    <path d="M${t+r/2} ${o} V${o+n} M${t} ${o+n/2} H${t+r}" stroke="#ffffff" stroke-width="1.4" opacity="0.75"/>
+    ${b}</g>`}function Ae(t){const o=new Set(t.repairs),r=Ie(t.style),n=o.has("paint"),s=o.has("roof"),a=o.has("yard"),l=o.has("windows"),c=o.has("electrical"),b=o.has("kitchen"),m=n?t.wall:Se[t.style],u=s?t.roof:"#8e8880",w=a?"#7fba5a":"#8d704b",p=`roof-${t.uid}`,[f,M,$,S]=r.door,j=a?"":`<path d="M40 ${g} q6 -14 2 -2 M70 ${g} q-8 -16 2 0 M300 ${g} q8 -12 -2 0" stroke="#5f6a32" stroke-width="2" fill="none"/>
+       <rect x="300" y="${g-16}" width="10" height="14" fill="#6d6256" stroke="${i}" transform="rotate(18 305 ${g-8})"/>`,G=a?`<circle cx="48" cy="${g-6}" r="4" fill="#e25b5b" stroke="${i}" stroke-width="1"/>
+       <circle cx="62" cy="${g-10}" r="4" fill="#f6d34d" stroke="${i}" stroke-width="1"/>
+       <circle cx="78" cy="${g-5}" r="3.5" fill="#f2f2f2" stroke="${i}" stroke-width="1"/>
+       <rect x="24" y="${g-22}" width="8" height="22" fill="#6b4a32"/>
+       <circle cx="28" cy="${g-28}" r="12" fill="#3f7d46" stroke="${i}" stroke-width="1.5"/>
+       <rect x="${f-8}" y="${g-4}" width="${$+16}" height="6" fill="#d9d3c7" stroke="${i}" stroke-width="1"/>`:"",V=o.has("plumbing")?`<rect x="${r.bx+r.bw-8}" y="${r.by+20}" width="6" height="${g-(r.by+20)}" fill="#7f93a0" stroke="${i}" stroke-width="1"/>`:`<path d="M${r.bx-6} ${r.by+30} q8 10 0 18" fill="none" stroke="#5eb0d6" stroke-width="3" stroke-linecap="round"/>
+       <ellipse cx="${r.bx-2}" cy="${g+6}" rx="16" ry="5" fill="#67b7d6" opacity="0.9"/>`,me=r.porch?`<rect x="${f-14}" y="${g-8}" width="${$+28}" height="8" fill="${o.has("flooring")?"#c4895a":"#7a6a58"}" stroke="${i}" stroke-width="2"/>`:o.has("flooring")?`<rect x="${f-6}" y="${g-5}" width="${$+12}" height="5" fill="#c4895a" stroke="${i}" stroke-width="1"/>`:"",we=o.has("flooring")?`<rect x="${f+6}" y="${g-7}" width="${$-12}" height="5" rx="1" fill="#c4546a"/>`:"",ye=o.has("bathroom")?`<circle cx="${f+$+12}" cy="${M+8}" r="4" fill="#f6d56a" stroke="${i}" stroke-width="1.4"/>`:"",$e=r.dormer?`<polygon points="${r.dormer[0]-8},${r.dormer[1]+16} ${r.dormer[0]+16},${r.dormer[1]-8} ${r.dormer[0]+40},${r.dormer[1]+16}" fill="${u}" stroke="${i}" stroke-width="2"/>
+       <rect x="${r.dormer[0]}" y="${r.dormer[1]+12}" width="32" height="18" fill="${m}" stroke="${i}" stroke-width="2"/>`:"",ge=r.columns?`<rect x="${f-14}" y="${M}" width="8" height="${S}" fill="${t.trim}" stroke="${i}" stroke-width="2"/>
+       <rect x="${f+$+6}" y="${M}" width="8" height="${S}" fill="${t.trim}" stroke="${i}" stroke-width="2"/>
+       <rect x="${f-18}" y="${M-8}" width="${$+44}" height="8" fill="${t.trim}" stroke="${i}" stroke-width="2"/>`:"",ke=s?`<g clip-path="url(#${p})" stroke="rgba(255,255,255,.35)" stroke-width="1.2" fill="none">
+        <path d="M20 70 H340 M20 86 H340 M20 102 H340 M40 78 H80 M120 78 H200 M240 94 H300"/>
+      </g>`:`<g clip-path="url(#${p})">
+        <polygon points="150,48 210,48 196,78 150,70" fill="#2f6f8f" opacity="0.92"/>
+        <path d="M120 60 l18 16 M200 90 l-20 8" stroke="#5c564e" stroke-width="3"/>
+      </g>`,ve=o.has("hvac")?"#dfe6ea":"#8a6a4a",xe=r.wins.map((q,Me)=>Re(q[0],q[1],q[2],q[3],l,c,b&&Me===0)).join("");return A(`
+    <defs><clipPath id="${p}"><polygon points="${r.roof}"/></clipPath></defs>
+    <rect width="360" height="230" fill="${t.sky}"/>
+    <circle cx="312" cy="36" r="16" fill="#ffe08a"/>
+    <ellipse cx="70" cy="40" rx="18" ry="8" fill="#fff" opacity="0.8"/>
+    <ellipse cx="86" cy="40" rx="12" ry="7" fill="#fff" opacity="0.8"/>
+    <rect y="${g}" width="360" height="${230-g}" fill="${w}"/>
+    <path d="M0 ${g+8} Q80 ${g-10} 160 ${g+6} T360 ${g+4}" fill="${t.hill}" opacity="0.35"/>
+    ${j}${G}${V}
+    <polygon points="${r.roof}" fill="${u}" stroke="${i}" stroke-width="2.5" stroke-linejoin="round"/>
+    ${ke}
+    ${$e}
+    <rect x="${r.chimney[0]}" y="${r.chimney[1]}" width="16" height="28" fill="#8d5a4a" stroke="${i}" stroke-width="2"/>
+    <rect x="${r.bx}" y="${r.by}" width="${r.bw}" height="${r.bh}" fill="${m}" stroke="${i}" stroke-width="2.5"/>
+    <rect x="${r.bx}" y="${r.by}" width="8" height="${r.bh}" fill="${t.trim}" opacity="0.55"/>
+    ${ge}
+    ${xe}
+    <rect x="${f}" y="${M}" width="${$}" height="${S}" rx="2" fill="#6b3e2e" stroke="${i}" stroke-width="2"/>
+    <circle cx="${f+$-7}" cy="${M+S/2}" r="2" fill="#e6c15a"/>
+    ${me}${we}${ye}
+    <g>
+      <rect x="${r.hvac[0]}" y="${r.hvac[1]}" width="26" height="18" rx="2" fill="${ve}" stroke="${i}" stroke-width="2"/>
+      <circle cx="${r.hvac[0]+13}" cy="${r.hvac[1]+9}" r="4" fill="none" stroke="${i}" stroke-width="1.5"/>
+    </g>
+    <g>
+      <rect x="${f+$/2-16}" y="${M-16}" width="32" height="13" rx="2" fill="#fffaf3" stroke="${i}" stroke-width="1.5"/>
+      <text x="${f+$/2}" y="${M-6}" text-anchor="middle" font-size="9" font-family="Trebuchet MS, sans-serif" font-weight="700" fill="${i}">${t.number}</text>
+    </g>
+  `,360,230,"",t.crop?"xMidYMid slice":"xMidYMid meet")}function oe(t){return A(t==="willow"?`<rect width="360" height="150" fill="#d7f0e4"/>
+      <path d="M0 90 Q80 60 160 88 T360 80 V150 H0 Z" fill="#8fbf78"/>
+      <path d="M0 112 Q40 100 70 112 T140 110 T220 116 T360 108 V128 H0 Z" fill="#7ec8d6"/>
+      <rect x="40" y="78" width="6" height="28" fill="#6b4a32"/>
+      <circle cx="36" cy="74" r="14" fill="#3f7d46"/><circle cx="50" cy="70" r="12" fill="#4e9454"/>
+      <path d="M30 78 q8 16 0 24 M48 74 q10 18 2 26" stroke="#2f6a3c" fill="none" stroke-width="2"/>
+      <rect x="180" y="78" width="70" height="32" fill="#f4e4cc" stroke="${i}"/>
+      <polygon points="174,80 215,58 256,80" fill="#4f6f56" stroke="${i}"/>
+      <rect x="250" y="86" width="54" height="24" fill="#f0d2b0" stroke="${i}"/>
+      <polygon points="246,88 277,70 308,88" fill="#6d8f62" stroke="${i}"/>
+      <rect y="118" width="360" height="32" fill="#c4b48a"/>`:t==="maple"?`<rect width="360" height="150" fill="#f8d7a8"/>
+      <circle cx="40" cy="78" r="22" fill="#e07a3d" stroke="${i}"/>
+      <rect x="36" y="78" width="8" height="30" fill="#6b4a32"/>
+      <circle cx="78" cy="70" r="18" fill="#c4482a"/>
+      <rect x="74" y="70" width="7" height="36" fill="#6b4a32"/>
+      <rect x="120" y="62" width="46" height="52" fill="#f7f1e6" stroke="${i}"/>
+      <polygon points="112,64 143,36 174,64" fill="#4a403c" stroke="${i}"/>
+      <rect x="200" y="74" width="40" height="40" fill="#e7d3b0" stroke="${i}"/>
+      <polygon points="194,76 220,52 246,76" fill="#6b3030" stroke="${i}"/>
+      <circle cx="300" cy="64" r="24" fill="#f0a202" stroke="${i}"/>
+      <rect x="296" y="64" width="8" height="40" fill="#6b4a32"/>
+      <rect y="114" width="360" height="36" fill="#e6d3b0"/>
+      <circle cx="20" cy="120" r="3" fill="#c4482a"/><circle cx="160" cy="124" r="3" fill="#e07a3d"/>`:t==="lakeside"?`<rect width="360" height="150" fill="#c5e8f8"/>
+      <circle cx="300" cy="36" r="14" fill="#ffe08a"/>
+      <path d="M0 88 H360 V150 H0 Z" fill="#4ea3d1"/>
+      <path d="M0 100 Q30 92 60 100 T120 100 T180 100 T240 100 T300 100 T360 100" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+      <rect x="40" y="96" width="70" height="6" fill="#b08968" stroke="${i}"/>
+      <rect x="70" y="84" width="4" height="14" fill="#6b4a32"/>
+      <polygon points="74,86 96,78 74,96" fill="#f7f3ea" stroke="${i}"/>
+      <rect x="160" y="62" width="64" height="36" fill="#f7f3ea" stroke="${i}"/>
+      <polygon points="150,64 192,40 234,64" fill="#3d6e8c" stroke="${i}"/>
+      <rect x="240" y="70" width="48" height="28" fill="#f0d8b8" stroke="${i}"/>
+      <polygon points="232,72 264,52 296,72" fill="#8a5a3a" stroke="${i}"/>
+      <path d="M20 120 q8 -16 4 0 M28 122 q6 -12 2 0" stroke="#2f6a3c" fill="none"/>`:t==="crown"?`<rect width="360" height="150" fill="#fbe7a2"/>
+      <path d="M0 100 Q80 70 180 96 T360 80 V150 H0 Z" fill="#7c9a62"/>
+      <rect x="120" y="58" width="120" height="48" fill="#f7f4ee" stroke="${i}" stroke-width="2"/>
+      <polygon points="108,60 180,28 252,60" fill="#6e5a3a" stroke="${i}" stroke-width="2"/>
+      <rect x="168" y="78" width="24" height="28" fill="#6b3e2e" stroke="${i}"/>
+      <rect x="132" y="72" width="16" height="16" fill="#b9e3f5" stroke="${i}"/>
+      <rect x="210" y="72" width="16" height="16" fill="#b9e3f5" stroke="${i}"/>
+      <rect x="156" y="58" width="6" height="48" fill="#f4efe2" stroke="${i}"/>
+      <rect x="198" y="58" width="6" height="48" fill="#f4efe2" stroke="${i}"/>
+      <rect x="70" y="96" width="8" height="22" fill="#241c16"/>
+      <rect x="110" y="96" width="8" height="22" fill="#241c16"/>
+      <path d="M70 100 H118 M70 108 H118" stroke="${i}" stroke-width="2"/>
+      <circle cx="40" cy="90" r="12" fill="#3f7d46"/>
+      <rect x="36" y="90" width="6" height="20" fill="#6b4a32"/>
+      <path d="M180 120 Q200 100 230 118" fill="none" stroke="#f3e6c4" stroke-width="6"/>`:`<rect width="360" height="150" fill="#f2b48a"/>
+    <path d="M0 70 H360 V150 H0 Z" fill="#6b5344"/>
+    <rect x="30" y="48" width="54" height="62" fill="#7a4b3a" stroke="${i}"/>
+    <path d="M30 48 l12 -10 l12 10 l12 -10 l12 10 v4 H30z" fill="#5c4038" stroke="${i}"/>
+    <rect x="78" y="28" width="10" height="40" fill="#5c4038" stroke="${i}"/>
+    <circle cx="83" cy="22" r="6" fill="#d9d3cc" opacity=".8"/>
+    <rect x="120" y="70" width="40" height="36" fill="#a33b32" stroke="${i}"/>
+    <polygon points="114,72 140,54 166,72" fill="#4e342e" stroke="${i}"/>
+    <rect x="180" y="64" width="70" height="42" fill="#8d5a4a" stroke="${i}"/>
+    <polygon points="174,66 215,46 256,66" fill="#6e2f2a" stroke="${i}"/>
+    <rect x="270" y="78" width="36" height="28" fill="#9a6a4a" stroke="${i}"/>
+    <polygon points="266,80 288,66 310,80" fill="#5c4a3a" stroke="${i}"/>
+    <rect y="108" width="360" height="8" fill="#3a332e"/>
+    <rect y="116" width="360" height="34" fill="#5a4638"/>`,360,150)}const z=["roof","plumbing","electrical","hvac","windows","kitchen","bathroom","flooring","paint","yard"],B={roof:{name:"Roof",spoken:"the roof",blurb:"Shingles, flashing, and a dry attic"},plumbing:{name:"Plumbing",spoken:"the plumbing",blurb:"Supply, drains, and the water heater"},electrical:{name:"Electrical",spoken:"the electrical",blurb:"Panel, outlets, and a ground that holds"},hvac:{name:"HVAC",spoken:"the HVAC",blurb:"Heat and cooling that keep up"},windows:{name:"Windows",spoken:"the windows",blurb:"Sashes that open and glass that seals"},kitchen:{name:"Kitchen",spoken:"the kitchen",blurb:"Cabinets, counters, and appliances"},bathroom:{name:"Bathroom",spoken:"the bathroom",blurb:"Tile, vanity, and a leak-free shower"},flooring:{name:"Flooring",spoken:"the floors",blurb:"The first thing through the front door"},paint:{name:"Paint",spoken:"paint",blurb:"Inside and out, one honest color"},yard:{name:"Yard & curb appeal",spoken:"the yard",blurb:"Lawn, beds, and a door people trust"}},L=[{id:"rust",name:"Rust Belt",grade:"F",unlockCash:0,tagline:"Mill towns, thin comps, fast lessons.",halTip:"Down here, dry and pretty beats granite. The comps have a ceiling.",sky:"#f2b48a",hill:"#c4846a",houses:[{id:"rail",address:"8 Rail Spur Rd",price:16500,condition:"Rough",story:"Smallest house on the spur. Ugly everything, honest bones.",style:"mill",wall:"#e0a04a",roof:"#8c3d2f",trim:"#f4e6cf"},{id:"cinder",address:"12 Cinder Ln",price:22e3,condition:"Poor",story:"A tarp on the north slope. The kitchen is original to a year nobody misses.",style:"mill",wall:"#d4574e",roof:"#6e2f2a",trim:"#f7efe2"},{id:"furnace",address:"19 Furnace Ave",price:24500,condition:"Poor",story:"The porch sags and the lot is wide. Every system is tired.",style:"mill",wall:"#e6c15a",roof:"#5c4a3a",trim:"#fff8ee"},{id:"mill",address:"441 Mill St",price:31e3,condition:"Dated",story:"More square footage, same mill-town comps. Easy to overspend.",style:"mill",wall:"#7f9a72",roof:"#4e342e",trim:"#f3eadb"}]},{id:"willow",name:"Willow Creek",grade:"D",unlockCash:72e3,tagline:"First-time buyers and weekend yard work.",halTip:"Willow Creek pays for clean and cheerful. It still will not pay for luxury.",sky:"#d7f0e4",hill:"#8fbf78",houses:[{id:"cattail",address:"9 Cattail Ct",price:47500,condition:"Dated",story:"A starter ranch a block off the creek. Buyers want clean, not custom.",style:"ranch",wall:"#f0d2b0",roof:"#6d8f62",trim:"#fffaf3"},{id:"bend",address:"55 Willow Bend",price:59e3,condition:"Fair",story:"Willows out front, linoleum everywhere inside.",style:"ranch",wall:"#8fb8d8",roof:"#4f6f56",trim:"#f7f1e6"},{id:"sycamore",address:"14 Sycamore St",price:72e3,condition:"Dated",story:"Dated bath, decent street. Do not gold-plate it.",style:"ranch",wall:"#f2c1a0",roof:"#6a5344",trim:"#fff8ee"},{id:"creek",address:"220 Creekview Dr",price:86e3,condition:"Fair",story:"Biggest lot on the creek plan. The ARV still has a ceiling.",style:"ranch",wall:"#d7e0c4",roof:"#3f5e4a",trim:"#fbf7f0"}]},{id:"maple",name:"Maple Heights",grade:"C",unlockCash:175e3,tagline:"Suburban comps. Finish level starts to matter.",halTip:"A real kitchen starts to pay on this block. A bad roof never does.",sky:"#f8d7a8",hill:"#e09a45",houses:[{id:"birch",address:"33 Birch Ln",price:118e3,condition:"Dated",story:"Good light, and a kitchen from a catalog that closed.",style:"colonial",wall:"#f4efe4",roof:"#4a403c",trim:"#2f3d4a"},{id:"redbud",address:"6 Redbud Ct",price:142e3,condition:"Fair",story:"Quiet street, worn floors, buyers who notice both.",style:"colonial",wall:"#e7d3b0",roof:"#6b3030",trim:"#f7f1e6"},{id:"mapleave",address:"808 Maple Ave",price:168e3,condition:"Good bones",story:"The comps support a real kitchen. They do not support a tired roof.",style:"colonial",wall:"#c9d4c2",roof:"#3e3a38",trim:"#fbf7f0"},{id:"oak",address:"17 Oak Terrace",price:196e3,condition:"Dated",story:"Better block, same age. Finish level is the whole spread.",style:"colonial",wall:"#d8c3a0",roof:"#5a3a32",trim:"#f4efe6"}]},{id:"lakeside",name:"Lakeside",grade:"B",unlockCash:39e4,tagline:"Water nearby. Buyers open the cabinets.",halTip:"Up here the kitchen and the bath are where the spread hides.",sky:"#c5e8f8",hill:"#5ea0c8",houses:[{id:"pier",address:"90 Pier St",price:255e3,condition:"Dated",story:"Two blocks from the water. The photos will be the kitchen.",style:"cottage",wall:"#f7f3ea",roof:"#3d6e8c",trim:"#2c4a5e"},{id:"cove",address:"7 Cove Ln",price:298e3,condition:"Fair",story:"A cottage with a view of other people’s docks.",style:"cottage",wall:"#f0d8b8",roof:"#8a5a3a",trim:"#fffaf3"},{id:"harbor",address:"2 Harbor View",price:345e3,condition:"Good bones",story:"Buyers open every cabinet. Give them a reason.",style:"cottage",wall:"#d5e4ef",roof:"#2f4f66",trim:"#f7f1e6"},{id:"light",address:"14 Lighthouse Rd",price:392e3,condition:"Dated",story:"Largest of the lakeside four. The baths sell this one.",style:"cottage",wall:"#f3e6c8",roof:"#6e442e",trim:"#fbf7f0"}]},{id:"crown",name:"Crown Hill",grade:"A",unlockCash:72e4,tagline:"The photograph is the product.",halTip:"Crown Hill pays for a show kitchen and a bath worth bragging about.",sky:"#fbe7a2",hill:"#7c9a62",houses:[{id:"estate",address:"18 Estate Ridge",price:515e3,condition:"Fair",story:"The approachable Crown Hill house, which is still not cheap.",style:"estate",wall:"#f7f4ee",roof:"#6e5a3a",trim:"#c4a46a"},{id:"regent",address:"9 Regent Way",price:59e4,condition:"Dated",story:"A tired grand house. The hill pays for what photographs.",style:"estate",wall:"#e7efe6",roof:"#3f4f3a",trim:"#d4c4a0"},{id:"crownct",address:"1 Crown Ct",price:675e3,condition:"Tired",story:"Iron gate, weary kitchen, buyers who already have a number.",style:"estate",wall:"#f3e6d4",roof:"#7a4e32",trim:"#e6d3a1"},{id:"belvedere",address:"4 Belvedere Dr",price:76e4,condition:"Good bones",story:"The big one. A show kitchen and a spa bath, or don’t bother.",style:"estate",wall:"#ece8e2",roof:"#4a5560",trim:"#c6a15a"}]}],Ce=["crown","lakeside","maple","willow","rust"];function H(t){const o=L.find(r=>r.id===t);if(!o)throw new Error(`Unknown neighborhood ${t}`);return o}function x(t){for(const o of L){const r=o.houses.find(n=>n.id===t);if(r)return{house:r,hood:o}}throw new Error(`Unknown house ${t}`)}function He(t){let o=1/0;for(const r of L)if(t.includes(r.id))for(const n of r.houses)o=Math.min(o,n.price);return o}const Le=42e3,Pe={F:{roof:.205,plumbing:.145,electrical:.127,hvac:.155,windows:.118,kitchen:.355,bathroom:.19,flooring:.095,paint:.064,yard:.05},D:{roof:.11,plumbing:.08,electrical:.07,hvac:.095,windows:.065,kitchen:.16,bathroom:.1,flooring:.06,paint:.04,yard:.032},C:{roof:.075,plumbing:.05,electrical:.045,hvac:.065,windows:.04,kitchen:.11,bathroom:.075,flooring:.042,paint:.028,yard:.022},B:{roof:.05,plumbing:.035,electrical:.03,hvac:.048,windows:.028,kitchen:.095,bathroom:.068,flooring:.032,paint:.02,yard:.016},A:{roof:.038,plumbing:.028,electrical:.025,hvac:.04,windows:.022,kitchen:.088,bathroom:.062,flooring:.026,paint:.016,yard:.014}},Be={F:{roof:1.78,plumbing:1.68,electrical:1.16,hvac:1.08,windows:1.2,kitchen:.52,bathroom:.75,flooring:1.64,paint:3.1,yard:3.35},D:{roof:1.52,plumbing:1.46,electrical:1.3,hvac:1.24,windows:1.28,kitchen:.85,bathroom:1.1,flooring:1.68,paint:2.15,yard:2.35},C:{roof:1.38,plumbing:1.32,electrical:1.36,hvac:1.45,windows:1.36,kitchen:1.32,bathroom:1.5,flooring:1.7,paint:1.72,yard:1.8},B:{roof:1.26,plumbing:1.22,electrical:1.3,hvac:1.48,windows:1.38,kitchen:1.82,bathroom:1.88,flooring:1.55,paint:1.42,yard:1.48},A:{roof:1.18,plumbing:1.16,electrical:1.24,hvac:1.38,windows:1.32,kitchen:2.12,bathroom:2.02,flooring:1.42,paint:1.26,yard:1.34}},Fe=["roof","plumbing"];function d(t){const o=Math.round(t);return(o<0?"-":"")+"$"+Math.abs(o).toLocaleString("en-US")}function D(t,o){return Math.round(t/o)*o}function T(t,o,r){const n=Math.max(50,D(t*Pe[o][r],50)),s=Math.max(0,D(n*Be[o][r],50));return{id:r,cost:n,value:s}}function C(t,o){return t<=0?0:Math.round((o-t)/t*100)}function _(t){return t>0?`+${t}%`:`${t}%`}function Ee(t){return t<2e3?6:t<6e3?8:t<15e3?10:12}function J(t){return t==="roof"||t==="plumbing"}function O(t,o,r){const n=T(t,o,r);return(n.value-n.cost)/n.cost}function re(t,o,r,n){const s=new Set(n),a=[];let l=r;const c=p=>{if(s.has(p)||a.includes(p))return!1;const f=T(t,o,p);return f.cost>l?!1:(a.push(p),l-=f.cost,!0)},b=s.has("roof")||c("roof"),m=s.has("plumbing")||c("plumbing");let u=null;(!b||!m)&&(u="There isn't enough left for the roof and the plumbing. Retail buyers will walk, and a lender will too.");const w=z.filter(p=>!Fe.includes(p)&&!s.has(p)&&O(t,o,p)>0).sort((p,f)=>O(t,o,f)-O(t,o,p));for(const p of w)c(p);return{ids:a,warning:u}}function qe(t){return t.length<=1?t[0]??"":t.length===2?`${t[0]} and ${t[1]}`:`${t.slice(0,-1).join(", ")}, and ${t[t.length-1]}`}function Oe(t){if(t.ids.length===0)return t.warning??"Nothing left I'd spend. Go see what the buyers will pay.";const o=qe(t.ids.map(r=>B[r].spoken));return t.warning?`${t.warning} If you spend anyway, only on ${o}.`:`If this were my money, I'd do ${o}. Leave the rest alone.`}function De(t,o,r){const n=t-o;if(n<0)return{text:"That one costs more than you have.",tone:"bad"};const s=T(o,r,"roof").cost,a=T(o,r,"plumbing").cost,l=T(o,r,"paint").cost,c=T(o,r,"yard").cost,b=T(o,r,"kitchen").cost,m=T(o,r,"bathroom").cost;return n<s+a?{text:"After you buy, the roof and the plumbing don't both fit. Retail money will not show up.",tone:"bad"}:(r==="A"||r==="B")&&n>=s+a+b+m?{text:"You can fund the must-fixes and still build the kitchen and bath this block pays for.",tone:"ok"}:n<s+a+l+c?{text:"Roof and pipes fit, but the finish budget is skinny. So is the spread.",tone:"tight"}:{text:"The budget covers a real scope. Must-fixes first, then whatever this block actually pays for.",tone:"ok"}}function Ne(t,o){if(!o.has("roof")||!o.has("plumbing"))return!1;const r=n=>o.has(n);switch(t){case"F":return r("paint")&&r("yard")&&o.size>=5;case"D":return r("paint")&&r("yard")&&r("flooring");case"C":return(r("kitchen")||r("bathroom"))&&r("flooring")&&(r("paint")||r("yard")||r("hvac"));case"B":return r("kitchen")&&r("bathroom")&&(r("flooring")||r("hvac")||r("windows"));case"A":return r("kitchen")&&r("bathroom")&&r("hvac")&&(r("flooring")||r("windows"))}}function ne(t,o){const r=o.some(b=>b.id==="roof"),n=o.some(b=>b.id==="plumbing");let s=0,a=0;for(const b of o)b.id==="roof"||b.id==="plumbing"?s+=b.value:a+=b.value;if(r&&n)return{basis:t+s+a,financeable:!0};let l=.15,c=.2;return r&&!n?(l=.3,c=.45):!r&&n&&(l=.25,c=.4),{basis:t+s*c+a*l,financeable:!1}}function W(t,o,r,n,s,a,l,c,b){const m=o?D(n*s,100):0,u=o?Math.round(m*a):0,w=m-u,p=o?w-l-c:0;return{kind:t,...b,available:o,reason:r,contract:m,feeRate:a,fee:u,net:w,profit:p}}function Y(t,o,r){const n=r.reduce(($,S)=>$+S.cost,0),s=r.some($=>$.id==="roof"),a=r.some($=>$.id==="plumbing"),{basis:l,financeable:c}=ne(t,r),b=new Set(r.map($=>$.id));let m="";!s&&!a?m="They walked. No roof and no working plumbing means no mortgage.":s?a||(m="Inspection killed it. The plumbing scared the retail buyer off."):m="No offer. They won't buy a bad roof, and a bank won't lend on one.";const u=Ne(o,b);let w="";c?u||(w="Still scrolling. The finish level isn't the one they fall for."):w="They want a house they can actually move into.";const p=W("investor",!0,"",l,c?.78:.86,0,t,n,{title:"Cash investor",subtitle:c?"Wholesale, no agent":"As-is cash",blurb:c?"Fast close. They will never pay you for the pretty work the way a retail buyer will.":"They will take it as-is. The number is soft because a bank will not touch the house.",days:"Closes in 7 days"}),f=W("retail",c,m,l,1,.05,t,n,{title:"Retail buyer",subtitle:"Financed, with an agent",blurb:"A real buyer and a loan. Five percent of the contract goes to the sale.",days:"30 days · inspection and appraisal"}),M=W("love",u,w,l,1.085,.035,t,n,{title:"Love-letter couple",subtitle:"A little over the number",blurb:"Handwritten note. They already picture living here, and the selling costs are lighter.",days:"14 days · they drove by twice"});return[p,f,M]}function ie(t,o){const r=z.filter(s=>O(t,o,s)>0).map(s=>T(t,o,s)),{basis:n}=ne(t,r);return D(n,100)}function Qe(t,o){const r=C(o.cost,o.value);return o.id==="kitchen"&&r<0?"Pretty cabinets. This block will not pay you back for them.":o.id==="bathroom"&&r<0?"The bath looks better. The comps do not care enough.":o.id==="roof"?"Dry roof. A bank can talk about this house now.":o.id==="plumbing"?"Pipes are quiet. An inspector won't chase the retail buyer off.":o.id==="paint"&&r>80?"Paint might be the best check you write on this street.":o.id==="yard"&&r>80?"The front yard is doing the selling.":(t==="A"||t==="B")&&(o.id==="kitchen"||o.id==="bathroom")&&r>40?"That's the room they'll photograph.":r<0?"That one took money out of the spread.":r<20?"It needed doing more than it needed paying. Fine, not a win.":"That one put more value in than it took out."}const se=new URLSearchParams(location.search).get("debug")==="1",ae="flipville-save-v1";function le(){return{started:!1,cash:Le,flipped:0,unlocked:["rust"],won:!1,sound:!1,bestSpread:0,screen:"title",hoodId:null,houseId:null,deal:null,hammer:null,showPlan:!1,lastRepair:null,chosen:null,notice:null}}const e=le();function N(){try{const t=localStorage.getItem(ae);if(!t)return null;const o=JSON.parse(t);return!o||o.v!==1||typeof o.cash!="number"?null:o}catch{return null}}function ce(t){try{localStorage.setItem(ae,JSON.stringify(t))}catch{}}function de(){return N()!==null}function je(){const t=e.screen==="hammer"?"repair":e.screen==="title"?"town":e.screen;return{v:1,cash:e.cash,flipped:e.flipped,unlocked:[...e.unlocked],won:e.won,sound:e.sound,bestSpread:e.bestSpread,screen:t,hoodId:e.hoodId,houseId:e.houseId,deal:e.deal?{hoodId:e.deal.hoodId,houseId:e.deal.houseId,repairs:e.deal.repairs.map(o=>({...o}))}:null,showPlan:e.showPlan,lastRepair:e.lastRepair?{...e.lastRepair}:null,chosenKind:e.chosen?.kind??null,notice:e.notice}}function v(){e.started&&ce(je())}function K(){const t=[];for(const o of L)!e.unlocked.includes(o.id)&&e.cash>=o.unlockCash&&(e.unlocked.push(o.id),t.push(o.name));return t}function he(){return!e.deal&&e.cash<He(e.unlocked)}function Ge(t){e.started=!0,e.cash=t.cash,e.flipped=t.flipped??0,e.unlocked=Array.isArray(t.unlocked)&&t.unlocked.length?[...t.unlocked]:["rust"],e.unlocked.includes("rust")||e.unlocked.unshift("rust"),e.won=!!t.won,e.sound=!!t.sound,e.bestSpread=t.bestSpread??0,e.hoodId=t.hoodId??null,e.houseId=t.houseId??null,e.deal=t.deal??null,e.showPlan=!!t.showPlan,e.lastRepair=t.lastRepair??null,e.notice=t.notice??null,e.hammer=null,e.chosen=null;let o=t.screen;if(o==="hammer"&&(o=e.deal?"repair":"town"),o==="title"&&(o="town"),(o==="repair"||o==="offers"||o==="result")&&!e.deal&&(o=e.hoodId?"hood":"town"),o==="preview"&&!e.houseId&&(o=e.hoodId?"hood":"town"),o==="hood"&&!e.hoodId&&(o="town"),e.screen=o,e.deal&&t.chosenKind&&e.screen==="result"){const{house:r,hood:n}=x(e.deal.houseId),s=Y(r.price,n.grade,e.deal.repairs).find(a=>a.kind===t.chosenKind&&a.available);s?e.chosen=s:e.screen="offers"}K()}function Ve(){const t=N();if(!t)return!1;try{return Ge(t),!0}catch{return!1}}function F(){const t=e.sound||!!N()?.sound,o=le();o.sound=t,o.started=!0,o.screen="town",Object.assign(e,o),v()}function We(){e.screen!=="title"&&(e.hammer&&!e.hammer.finishing&&(e.hammer=null,e.screen="repair"),v(),e.screen="title")}function Ue(t){e.screen="hood",e.hoodId=t,e.houseId=null,e.notice=null,v()}function ze(t){e.houseId=t,e.screen="preview",e.notice=null,v()}function Ye(){if(!e.houseId||e.deal)return!1;const{house:t,hood:o}=x(e.houseId);return t.price>e.cash?!1:(e.cash-=t.price,e.deal={hoodId:o.id,houseId:t.id,repairs:[]},e.screen="repair",e.hoodId=o.id,e.showPlan=!1,e.lastRepair=null,e.notice=null,v(),!0)}function Ke(){e.showPlan=!e.showPlan,v()}function Ze(t){if(!e.deal||e.hammer||e.deal.repairs.some(a=>a.id===t))return!1;const{house:o,hood:r}=x(e.deal.houseId),n=T(o.price,r.grade,t);if(n.cost>e.cash)return!1;e.hammer={id:t,taps:0,needed:Ee(n.cost),finishing:!1},e.screen="hammer",e.notice=null;const s=e.screen;return e.screen="repair",v(),e.screen=s,!0}function _e(){return!e.hammer||e.hammer.finishing?"ignore":(e.hammer.taps+=1,e.hammer.taps>=e.hammer.needed?(e.hammer.finishing=!0,"finish"):"continue")}function Je(){if(!e.deal||!e.hammer)return null;const t=e.hammer.id,{house:o,hood:r}=x(e.deal.houseId),n=T(o.price,r.grade,t);return e.hammer=null,e.screen="repair",n.cost>e.cash||e.deal.repairs.some(s=>s.id===t)?(v(),null):(e.cash-=n.cost,e.deal.repairs.push(n),e.lastRepair=n,v(),n)}function Xe(){e.deal&&(e.screen="offers",e.chosen=null,e.notice=null,v())}function et(t){if(!e.deal)return;const{house:o,hood:r}=x(e.deal.houseId),n=Y(o.price,r.grade,e.deal.repairs).find(s=>s.kind===t);n?.available&&(e.chosen=n,e.screen="result",e.notice=null,v())}function tt(){if(!e.deal||!e.chosen)return;const t=e.chosen,o=e.deal.hoodId,r=e.deal.repairs.length,n=e.won;e.cash+=t.net,e.flipped+=1,t.profit>e.bestSpread&&(e.bestSpread=t.profit),e.deal=null,e.chosen=null,e.hammer=null,e.showPlan=!1,e.lastRepair=null,e.houseId=null;const s=K();o==="crown"&&r>0&&!n?(e.won=!0,e.screen="win",e.hoodId=o,e.notice=null):he()?(e.screen="lose",e.notice=null):(e.screen="hood",e.hoodId=o,s.length?e.notice=`${s.join(" and ")} just opened. The map got bigger.`:t.profit>=0?e.notice=`Spread banked: ${d(t.profit)}.`:e.notice=`That one lost ${d(Math.abs(t.profit))}. There's another house.`),v()}function ot(){e.hammer?.finishing||(e.notice=null,e.screen==="hammer"?(e.hammer=null,e.screen="repair"):e.screen==="result"?(e.chosen=null,e.screen="offers"):e.screen==="offers"?e.screen="repair":e.screen==="repair"?(e.showPlan=!1,e.screen="hood",e.hoodId=e.deal?.hoodId??e.hoodId):e.screen==="preview"?(e.houseId=null,e.screen="hood"):e.screen==="hood"&&(e.screen="town"),e.screen!=="title"&&v())}function rt(){e.deal&&(e.screen="repair",e.hoodId=e.deal.hoodId,e.notice=null,v())}function nt(){e.screen="town",e.notice="Crown Hill is sold. The rest of the town is still buying.",v()}function it(){if(e.sound=!e.sound,e.started&&e.screen!=="title")v();else{const t=N();t&&(t.sound=e.sound,ce(t))}}function st(){(!e.started||e.screen==="title")&&F(),e.cash+=5e4;const t=K();e.screen==="lose"&&!he()&&(e.screen="town"),t.length&&(e.screen==="town"||e.screen==="hood")&&(e.notice=`${t.join(" and ")} just opened.`),v()}function at(){(!e.started||e.screen==="title")&&F(),e.unlocked=L.map(t=>t.id),e.notice="Every neighborhood is open.",e.screen==="lose"&&(e.screen="town"),v()}function lt(){(!e.started||e.screen==="title")&&F(),e.cash=0,e.deal=null,e.hammer=null,e.chosen=null,e.houseId=null,e.lastRepair=null,e.showPlan=!1,e.screen="lose",e.notice=null,v()}let P=null;function ct(){if(!e.sound)return null;const t=window.AudioContext||window.webkitAudioContext;return t?(P||(P=new t),P.state==="suspended"&&P.resume(),P):null}function k(t){try{const o=ct();if(!o)return;const r=o.currentTime,n=t==="hit"?[[70,.07,"square",.06],[160,.05,"triangle",.04]]:t==="buy"?[[520,.07,"triangle",.05],[780,.1,"triangle",.04]]:t==="sell"?[[523,.09,"triangle",.05],[659,.11,"triangle",.045],[784,.14,"triangle",.04]]:t==="win"?[[523,.1,"triangle",.05],[659,.1,"triangle",.045],[784,.12,"triangle",.045],[1046,.2,"triangle",.04]]:t==="bad"?[[120,.16,"sawtooth",.035]]:[[640,.04,"square",.03]];for(const[s,a,l,c]of n){const b=o.createOscillator(),m=o.createGain();b.type=l,b.frequency.value=s,m.gain.setValueAtTime(c,r),m.gain.exponentialRampToValueAtTime(.001,r+a),b.connect(m),m.connect(o.destination),b.start(r),b.stop(r+a+.02)}}catch{}}let R=!1,U=!1,X=0,ee=0,te=0;function h(t){return t.replace(/[&<>"']/g,o=>o==="&"?"&amp;":o==="<"?"&lt;":o===">"?"&gt;":o==='"'?"&quot;":"&#39;")}function dt(t){const o=/^(\d+)/.exec(t);return o?o[1]:""}function ht(){return e.deal?H(e.deal.hoodId).name:e.hoodId&&e.screen!=="town"&&e.screen!=="title"?H(e.hoodId).name:"Town"}function ue(){if(e.screen==="title")return{pose:"wave",text:"I swing the hammer. You pick the work that actually pays."};if(e.screen==="lose")return{pose:"worry",text:"Set the hammer down. We can start again with a clearer scope."};if(e.screen==="win")return{pose:"cheer",text:"Crown Hill, sold. That is the whole town."};if(e.screen==="town"){if(e.notice)return{pose:e.notice.includes("lost")?"worry":"cheer",text:e.notice};if(e.deal){const{house:t}=x(e.deal.houseId);return{pose:"think",text:`${t.address} is still on the truck. Finish it before you buy another.`}}return{pose:"wave",text:"Five neighborhoods, F through A. We start where the mills went quiet."}}if(e.screen==="hood"){const t=e.hoodId?H(e.hoodId):null;return e.notice?{pose:e.notice.includes("lost")?"worry":"cheer",text:e.notice}:{pose:"think",text:t?.halTip??"Pick a house you can afford to fix, not just to buy."}}if(e.screen==="preview"&&e.houseId){const{house:t,hood:o}=x(e.houseId);if(e.deal)return{pose:"think",text:"One flip at a time. Finish the one on the truck."};const r=De(e.cash,t.price,o.grade);return{pose:r.tone==="bad"?"worry":r.tone==="tight"?"think":"wave",text:r.text}}if(e.screen==="repair"&&e.deal){const{house:t,hood:o}=x(e.deal.houseId);if(e.showPlan){const r=re(t.price,o.grade,e.cash,e.deal.repairs.map(n=>n.id));return{pose:"think",text:Oe(r)}}return e.lastRepair?{pose:C(e.lastRepair.cost,e.lastRepair.value)>=0?"cheer":"worry",text:Qe(o.grade,e.lastRepair)}:{pose:"think",text:o.halTip}}return e.screen==="hammer"?{pose:"hammer",text:"Hit it square."}:e.screen==="offers"?{pose:"think",text:"Read the spread, not the flattery."}:e.screen==="result"&&e.chosen?{pose:e.chosen.profit>=0?"cheer":"worry",text:e.chosen.profit>=0?"That is a real spread. Bank it.":"The number is ugly. Banking it keeps you in the game."}:{pose:"wave",text:"Back to the map."}}function ut(){return`<header class="hud">
+    <button type="button" class="chip" data-action="menu" data-testid="menu">Menu</button>
+    <div class="chip cash" data-testid="hud-cash" data-cash="${e.cash}">${d(e.cash)}</div>
+    <div class="chip place" data-testid="hud-hood">${h(ht())}</div>
+    <div class="chip flips" data-testid="hud-flips">${e.flipped} flipped</div>
+    <button type="button" class="chip sound" data-action="sound" data-testid="sound-toggle" aria-pressed="${e.sound}">${e.sound?"Sound":"Muted"}</button>
+  </header>`}function ft(){return se?`<div class="debug-bar" data-testid="debug-bar">
+    <button type="button" data-action="debug-cash" data-testid="debug-cash">+$50,000</button>
+    <button type="button" data-action="debug-unlock" data-testid="debug-unlock">Unlock all</button>
+    <button type="button" data-action="debug-broke" data-testid="debug-broke">Go broke</button>
+  </div>`:""}function fe(){if(!e.deal||e.screen!=="town"&&e.screen!=="hood")return"";const{house:t}=x(e.deal.houseId);return`<button type="button" class="resume" data-action="resume" data-testid="resume-flip">Finish ${h(t.address)}</button>`}function pt(){return`<main class="title-screen" data-testid="title-screen">
+    <p class="eyebrow">Buy it. Fix it. Sell it.</p>
+    <h1 class="logo">Flipville</h1>
+    <p class="for">a house-flipping game for James</p>
+    <div class="title-hal">${I("wave")}</div>
+    <div class="title-town">${oe("rust")}</div>
+    <div class="title-actions">
+      ${de()?'<button type="button" class="btn good" data-action="continue" data-testid="continue">Continue</button>':""}
+      ${R?`<p class="confirm-copy">Start over? The flip on the truck will be erased.</p>
+             <button type="button" class="btn primary" data-action="new-game" data-testid="confirm-new">Yes, start over</button>
+             <button type="button" class="btn ghost" data-action="cancel-new">Keep going</button>`:'<button type="button" class="btn primary" data-action="new-game" data-testid="new-game">New game</button>'}
+    </div>
+  </main>`}function Z(t){const o=Ce.map(r=>{const n=H(r),s=!e.unlocked.includes(n.id);return`<button type="button" class="hood ${s?"locked":"open"}" data-grade="${n.grade}" data-action="hood" data-id="${n.id}" data-testid="neighborhood-${n.id}" data-locked="${s}">
+      <div class="skyline">${oe(n.id)}</div>
+      <div class="hood-plate">
+        <span class="grade" data-grade="${n.grade}">${n.grade}</span>
+        <span class="hood-copy">
+          <strong>${h(n.name)}</strong>
+          <em>${s?`Reach ${d(n.unlockCash)}`:h(n.tagline)}</em>
+        </span>
+      </div>
+    </button>`}).join("");return`<main class="town-screen" data-testid="town-screen">
+    ${fe()}
+    <div class="map">${o}</div>
+    <div class="hal-bar">
+      ${I(t.pose)}
+      <p class="bubble" data-testid="hal-line">${h(t.text)}</p>
+    </div>
+  </main>`}function E(t,o,r,n=!1){const{house:s,hood:a}=x(t);return Ae({uid:r,style:s.style,wall:s.wall,roof:s.roof,trim:s.trim,sky:a.sky,hill:a.hill,repairs:o,number:dt(s.address),crop:n})}function bt(t){const o=H(e.hoodId??"rust"),r=e.deal?.houseId,n=o.houses.filter(s=>s.id!==r).map(s=>{const a=ie(s.price,o.grade),l=!e.deal&&e.cash>=s.price;return`<button type="button" class="house-card" data-action="house" data-id="${s.id}" data-testid="house-${s.id}">
+        <div class="mini">${E(s.id,[],s.id)}</div>
+        <span class="house-copy">
+          <strong>${h(s.address)}</strong>
+          <em>${h(s.condition)} · Grade ${o.grade}</em>
+          <b class="${l?"":"pricey"}">${d(s.price)}</b>
+          <small>Est. ARV ${d(a)}</small>
+        </span>
+      </button>`}).join("");return`<main class="stack-screen" data-testid="hood-screen">
+    <div class="topbar">
+      <button type="button" class="btn tiny" data-action="back" data-testid="back">Back</button>
+      <div>
+        <h1 data-testid="hood-name">${h(o.name)}</h1>
+        <p class="sub">Grade ${o.grade}</p>
+      </div>
+    </div>
+    ${fe()}
+    <div class="hal-bar slim">
+      ${I(t.pose)}
+      <p class="bubble" data-testid="hal-line">${h(t.text)}</p>
+    </div>
+    <div class="scroller">${n}</div>
+  </main>`}function mt(t){const{house:o,hood:r}=x(e.houseId??"cinder"),n=ie(o.price,r.grade),s=e.cash-o.price;let a=`Buy for ${d(o.price)}`,l=!1;return e.deal?(a="Finish the flip on the truck first",l=!0):s<0&&(a=`Short ${d(o.price-e.cash)}`,l=!0),`<main class="stack-screen" data-testid="preview-screen">
+    <div class="topbar">
+      <button type="button" class="btn tiny" data-action="back" data-testid="back">Back</button>
+      <div>
+        <h1>${h(o.address)}</h1>
+        <p class="sub">${h(r.name)} · Grade ${r.grade} · ${h(o.condition)}</p>
+      </div>
+    </div>
+    <div class="scroller">
+      <div class="hero">${E(o.id,[],`prev-${o.id}`)}</div>
+      <p class="story">${h(o.story)}</p>
+      <div class="statgrid">
+        <div><span>Asking</span><strong data-testid="asking-price">${d(o.price)}</strong></div>
+        <div><span>Est. ARV</span><strong data-testid="arv">${d(n)}</strong></div>
+        <div><span>Rehab cash after buying</span><strong data-testid="rehab-budget">${s>=0?d(s):d(0)}</strong></div>
+      </div>
+      <p class="fine">ARV assumes the repairs this block will actually pay for.</p>
+      <div class="hal-bar slim static">
+        ${I(t.pose)}
+        <p class="bubble" data-testid="hal-line">${h(t.text)}</p>
+      </div>
+    </div>
+    <div class="footer">
+      <button type="button" class="btn primary" data-action="buy" data-testid="buy-house" ${l?"disabled":""}>${a}</button>
+    </div>
+  </main>`}function pe(t){if(!e.deal)return Z(t);const{house:o,hood:r}=x(e.deal.houseId),n=new Set(e.deal.repairs.map(u=>u.id)),s=re(o.price,r.grade,e.cash,e.deal.repairs.map(u=>u.id)),a=new Set(e.showPlan?s.ids:[]),l=e.deal.repairs.reduce((u,w)=>u+w.cost,0),c=e.deal.repairs.reduce((u,w)=>u+w.value,0),b=e.lastRepair?`<div class="banner ${C(e.lastRepair.cost,e.lastRepair.value)>=0?"good":"bad"}" data-testid="last-return" data-return="${C(e.lastRepair.cost,e.lastRepair.value)}">${h(B[e.lastRepair.id].name)}: spent ${d(e.lastRepair.cost)}, added ${d(e.lastRepair.value)}. Return ${_(C(e.lastRepair.cost,e.lastRepair.value))}.</div>`:"",m=z.map(u=>{const w=B[u],p=T(o.price,r.grade,u),f=e.deal?.repairs.find(V=>V.id===u),M=e.cash>=p.cost,$=f?C(f.cost,f.value):0,S=["repair",f?"done":"",a.has(u)?"suggested":"",!f&&!M?"short":""].filter(Boolean).join(" "),j=f?`Added ${d(f.value)} · ${_($)} return`:`${J(u)?"Must-fix · ":""}${d(p.cost)}`,G=f?"Done":M?"Fix":"Short";return`<button type="button" class="${S}" data-testid="repair-${u}" data-repair="${u}" data-done="${!!f}" data-must="${J(u)}" data-suggested="${a.has(u)}" data-return="${f?$:""}" data-action="${f||!M?"":"repair"}" data-id="${u}" ${f||!M?"disabled":""}>
+      <span class="ricon">${Te(u)}</span>
+      <span class="rcopy">
+        <strong>${h(w.name)}</strong>
+        <small>${h(j)}</small>
+      </span>
+      <span class="rgo">${G}</span>
+    </button>`}).join("");return`<main class="stack-screen" data-testid="repair-screen">
+    <div class="topbar">
+      <button type="button" class="btn tiny" data-action="back" data-testid="back">Map</button>
+      <div>
+        <h1>${h(o.address)}</h1>
+        <p class="sub">${h(r.name)} · spent ${d(l)}${n.size?` · value ${d(c)}`:""}</p>
+      </div>
+    </div>
+    <div class="hero compact">${E(o.id,[...n],"job",!0)}</div>
+    ${b}
+    <div class="hal-bar slim">
+      ${I(t.pose)}
+      <p class="bubble" data-testid="hal-line">${h(t.text)}</p>
+    </div>
+    <div class="scroller repairs">${m}</div>
+    <div class="footer">
+      <button type="button" class="btn ghost ${e.showPlan?"pressed":""}" data-action="plan" data-testid="hals-plan" aria-pressed="${e.showPlan}">Hal's plan</button>
+      <button type="button" class="btn primary" data-action="offers" data-testid="review-offers">Review offers</button>
+    </div>
+  </main>`}function wt(){if(!e.deal||!e.hammer)return pe(ue());const{house:t}=x(e.deal.houseId),o=e.deal.repairs.map(a=>a.id),r=B[e.hammer.id],n=T(t.price,H(e.deal.hoodId).grade,e.hammer.id),s=Array.from({length:e.hammer.needed},(a,l)=>`<i class="pip ${l<e.hammer.taps?"on":""}"></i>`).join("");return`<main class="hammer-screen" data-testid="hammer-screen">
+    <div class="hammer-stage" data-pointer="hammer">
+      <div class="house-wrap">${E(t.id,o,"hammer",!0)}</div>
+      <div class="particle-layer"></div>
+      <p class="whack" data-testid="whack">Tap to swing</p>
+    </div>
+    <div class="hammer-meta">
+      <div class="hammer-hal">${I("hammer")}</div>
+      <div>
+        <h1>${h(r.name)}</h1>
+        <p>${h(r.blurb)}</p>
+        <p class="sub">${d(n.cost)} · <span data-testid="hammer-progress">${e.hammer.taps} / ${e.hammer.needed}</span></p>
+      </div>
+    </div>
+    <div class="pips">${s}</div>
+    <button type="button" class="btn primary giant" data-pointer="hammer" data-testid="hammer-swing">Swing</button>
+  </main>`}function yt(t){return t.available?`<button type="button" class="offer ${t.kind}" data-testid="offer-${t.kind}" data-available="true" data-net="${t.net}" data-profit="${t.profit}" data-action="choose" data-kind="${t.kind}">
+    <h2>${h(t.title)}</h2>
+    <p class="sub">${h(t.subtitle)} · ${h(t.days)}</p>
+    <p>${h(t.blurb)}</p>
+    <div class="offer-nums">
+      <span>Contract <b>${d(t.contract)}</b></span>
+      <span>Fees <b>${d(t.fee)}</b></span>
+      <span class="${t.profit>=0?"up":"down"}">Spread <b>${d(t.profit)}</b></span>
+    </div>
+  </button>`:`<article class="offer off ${t.kind}" data-testid="offer-${t.kind}" data-available="false">
+      <h2>${h(t.title)}</h2>
+      <p class="stamp">Passed</p>
+      <p>${h(t.reason)}</p>
+    </article>`}function be(t){if(!e.deal)return Z(t);const{house:o,hood:r}=x(e.deal.houseId),n=Y(o.price,r.grade,e.deal.repairs);return`<main class="stack-screen" data-testid="offers-screen">
+    <div class="topbar">
+      <button type="button" class="btn tiny" data-action="back" data-testid="back">Back</button>
+      <div>
+        <h1>Offers</h1>
+        <p class="sub">${h(o.address)}</p>
+      </div>
+    </div>
+    <div class="hal-bar slim">
+      ${I(t.pose)}
+      <p class="bubble" data-testid="hal-line">${h(t.text)}</p>
+    </div>
+    <div class="scroller offers">${n.map(yt).join("")}</div>
+  </main>`}function $t(t){if(!e.deal||!e.chosen)return be(t);const{house:o}=x(e.deal.houseId),r=e.chosen,n=e.deal.repairs.reduce((a,l)=>a+l.cost,0),s=e.deal.repairs.map(a=>`<div class="rowline minor"><span>${h(B[a.id].name)}</span><span>${d(a.cost)}</span></div>`).join("");return`<main class="stack-screen" data-testid="result-screen">
+    <div class="topbar">
+      <button type="button" class="btn tiny" data-action="back" data-testid="back">Offers</button>
+      <div>
+        <h1>${r.profit>=0?"Sold":"Closed"}</h1>
+        <p class="sub">${h(r.title)} · ${h(o.address)}</p>
+      </div>
+    </div>
+    <div class="scroller breakdown">
+      <div class="hal-bar slim static">${I(t.pose)}<p class="bubble" data-testid="hal-line">${h(t.text)}</p></div>
+      <div class="rowline"><span>Contract price</span><span>${d(r.contract)}</span></div>
+      <div class="rowline"><span>Selling costs</span><span>${r.fee?`-${d(r.fee)}`:d(0)}</span></div>
+      <div class="rowline"><span>Net proceeds</span><span>${d(r.net)}</span></div>
+      <div class="rowline"><span>Purchase</span><span>-${d(o.price)}</span></div>
+      <div class="rowline"><span>Rehab</span><span>-${d(n)}</span></div>
+      ${s}
+      <div class="rowline total" data-testid="spread" data-profit="${r.profit}"><span>Spread</span><span>${d(r.profit)}</span></div>
+      <div class="rowline"><span>In the bank now</span><span>${d(e.cash)}</span></div>
+      <div class="rowline"><span>Cash after banking</span><span>${d(e.cash+r.net)}</span></div>
+    </div>
+    <div class="footer">
+      <button type="button" class="btn primary" data-action="bank" data-testid="bank">Bank the spread</button>
+    </div>
+  </main>`}function gt(){return`<main class="end-screen win" data-testid="win-screen">
+    <div class="confetti">${Array.from({length:16},(o,r)=>`<i style="--i:${r}"></i>`).join("")}</div>
+    <div class="end-hal">${I("cheer")}</div>
+    <h1>Crown Hill is sold.</h1>
+    <p>You bought it, fixed it, and the top of the town paid you. Nice work, James.</p>
+    <ul class="stats">
+      <li data-testid="win-flips">${e.flipped} flipped</li>
+      <li data-testid="win-cash">${d(e.cash)} in the bank</li>
+      <li>Best spread ${d(e.bestSpread)}</li>
+    </ul>
+    <button type="button" class="btn primary" data-action="keep" data-testid="keep-playing">Keep flipping</button>
+    <button type="button" class="btn ghost" data-action="restart" data-testid="win-restart">New game</button>
+  </main>`}function kt(){return`<main class="end-screen lose" data-testid="lose-screen">
+    <div class="end-hal">${I("worry")}</div>
+    <h1>The account is empty.</h1>
+    <p>No house on the truck, and not enough cash to buy the cheapest one left in town.</p>
+    <p>Every flipper eats one. The next scope can be smarter.</p>
+    <button type="button" class="btn primary" data-action="restart" data-testid="lose-restart">Start over</button>
+  </main>`}function vt(t){switch(e.screen){case"title":return pt();case"town":return Z(t);case"hood":return bt(t);case"preview":return mt(t);case"repair":return pe(t);case"hammer":return wt();case"offers":return be(t);case"result":return $t(t);case"win":return gt();case"lose":return kt()}}function y(){const t=document.getElementById("game"),o=document.getElementById("desk");if(!t)return;const r=ue(),n=e.screen!=="title";t.dataset.screen=e.screen,t.classList.toggle("debug-on",se),t.innerHTML=`${n?ut():""}${vt(r)}${ft()}`,o&&(o.innerHTML=`<div class="desk-card"><p class="desk-mark">Flipville</p>${I(r.pose)}<p class="desk-line">${h(r.text)}</p></div>`)}function xt(t){switch(t){case"roof":return"#c4a574";case"plumbing":return"#5eb0d6";case"electrical":return"#f6d34d";case"hvac":return"#b9c4ce";case"windows":return"#d6f1f8";case"kitchen":return"#e07a3d";case"bathroom":return"#8fd0e0";case"flooring":return"#c48a5a";case"paint":return"#d4574e";case"yard":return"#6fbf4a"}}function Mt(t){const o=document.querySelector(".particle-layer");if(o)for(let r=0;r<12;r+=1){const n=document.createElement("i");n.className="particle",n.style.background=t,n.style.left=`${38+Math.random()*24}%`,n.style.top=`${40+Math.random()*12}%`,n.style.setProperty("--dx",`${Math.round(Math.random()*180-90)}px`),n.style.setProperty("--dy",`${Math.round(Math.random()*-150-24)}px`),n.style.setProperty("--rot",`${Math.round(Math.random()*200-100)}deg`),o.appendChild(n),window.setTimeout(()=>n.remove(),520)}}function Tt(){const t=e.hammer;if(!t)return;const o=document.querySelector("[data-testid=hammer-progress]");o&&(o.textContent=`${t.taps} / ${t.needed}`),document.querySelectorAll(".pip").forEach((l,c)=>l.classList.toggle("on",c<t.taps));const r=document.querySelector(".hammer-hal .arm-r");if(r){const l=t.taps%2===1;r.setAttribute("transform",l?"rotate(-72 132 124)":"rotate(16 132 124)")}const n=document.querySelector(".house-wrap");n?.classList.remove("hit"),n instanceof HTMLElement&&n.offsetWidth,n?.classList.add("hit");const s=["Whack!","Bonk!","Solid!","Again!","There!"],a=document.querySelector("[data-testid=whack]");a&&t.taps<t.needed&&(a.textContent=s[(t.taps-1)%s.length])}function It(){const t=performance.now();if(t-te<40)return;te=t;const o=_e();if(!(o==="ignore"||!e.hammer||!e.deal)&&(Tt(),Mt(xt(e.hammer.id)),k("hit"),o==="finish")){const r=e.hammer.id,{house:n}=x(e.deal.houseId),s=[...e.deal.repairs.map(c=>c.id),r],a=document.querySelector(".house-wrap");a&&(a.innerHTML=E(n.id,s,"done",!0));const l=document.querySelector("[data-testid=whack]");l&&(l.textContent="Nailed it!"),window.clearTimeout(ee),ee=window.setTimeout(()=>{const c=Je();c&&k(C(c.cost,c.value)>=0?"ui":"bad"),y()},200)}}function St(t){if(!L.some(r=>r.id===t))return;if(!e.unlocked.includes(t)){const r=H(t);e.notice=`${r.name} opens when you've got ${d(r.unlockCash)} in the bank.`;const n=document.querySelector(`[data-testid="neighborhood-${t}"]`);n?.classList.remove("shake"),n instanceof HTMLElement&&n.offsetWidth,n?.classList.add("shake");const s=document.querySelector("[data-testid=hal-line]");s&&(s.textContent=e.notice),k("bad");return}if(U)return;U=!0,document.querySelector(".map")?.classList.add("is-zooming"),document.querySelector(`[data-testid="neighborhood-${t}"]`)?.classList.add("is-target");const o=window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.clearTimeout(X),X=window.setTimeout(()=>{U=!1,Ue(t),k("ui"),y()},o?0:460)}function Rt(t){const o=t.target;if(!(o instanceof Element))return;const r=o.closest("[data-pointer]");!(r instanceof HTMLElement)||r.dataset.pointer!=="hammer"||t.button===0&&(t.preventDefault(),It())}function At(t){const o=t.target;if(!(o instanceof Element))return;const r=o.closest("[data-action]");if(!(r instanceof HTMLElement))return;const n=r.dataset.action??"";if(n){if(n==="new-game"){if(de()&&!R){R=!0,y();return}R=!1,F(),k("ui"),y();return}if(n==="cancel-new"){R=!1,y();return}if(n==="continue"){R=!1,Ve()&&(k("ui"),y());return}if(n==="hood"){St(r.dataset.id??"");return}if(n==="house"){ze(r.dataset.id??""),k("ui"),y();return}if(n==="buy"){k(Ye()?"buy":"bad"),y();return}if(n==="plan"){Ke(),k("ui"),y();return}if(n==="repair"){const s=Ze(r.dataset.id??"roof");k(s?"ui":"bad"),s&&y();return}if(n==="offers"){Xe(),k("ui"),y();return}if(n==="choose"){et(r.dataset.kind??"investor"),k("ui"),y();return}if(n==="bank"){const s=e.chosen?.profit??0,a=e.deal?.hoodId==="crown"&&(e.deal?.repairs.length??0)>0&&!e.won;tt(),k(a?"win":s>=0?"sell":"bad"),y();return}if(n==="back"){ot(),k("ui"),y();return}if(n==="menu"){R=!1,We(),y();return}if(n==="resume"){rt(),k("ui"),y();return}if(n==="keep"){nt(),k("ui"),y();return}if(n==="restart"){R=!1,F(),k("ui"),y();return}if(n==="sound"){it(),k("ui"),y();return}if(n==="debug-cash"){st(),k("ui"),y();return}if(n==="debug-unlock"){at(),k("ui"),y();return}if(n==="debug-broke"){lt(),k("bad"),y();return}v()}}const Q=document.getElementById("game");if(!Q)throw new Error("Missing game root");Q.addEventListener("click",At);Q.addEventListener("pointerdown",Rt);Q.addEventListener("contextmenu",t=>t.preventDefault());document.addEventListener("touchmove",t=>{const o=t.target;o instanceof Element&&o.closest(".scroller")||t.preventDefault()},{passive:!1});y();</script>
+    <style rel="stylesheet" crossorigin>:root{--ink: #241c16;--paper: #fff7ec;--butter: #ffd56a;--rust: #e07a3d;--good: #2f7d4a;--bad: #a32020;--line: 3px solid var(--ink);--shadow: 4px 4px 0 var(--ink);color:var(--ink);font-family:Avenir Next,Trebuchet MS,Segoe UI,sans-serif}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;position:fixed;inset:0;width:100%;background:linear-gradient(#87c7e8,#d9f0c9 58%,#7eae63);touch-action:manipulation;overscroll-behavior:none}body:before{content:"";position:fixed;left:0;right:0;bottom:0;height:26vh;background:radial-gradient(60vw 18vh at 18% 100%,#6fa85a,transparent 70%),radial-gradient(48vw 16vh at 82% 100%,#5e944c,transparent 70%);pointer-events:none}#desk{display:none}#game{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;background:var(--paper);position:relative;z-index:1;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);user-select:none}button,.house-card,.offer{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible{outline:3px solid #1d6fbf;outline-offset:2px}.hud{flex:none;display:flex;gap:4px;align-items:center;padding:6px;background:var(--paper);border-bottom:var(--line)}.chip{border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 8px;font-weight:800;font-size:12px;line-height:1.2;white-space:nowrap;min-height:32px}.chip.cash{background:#d9f5d0}.chip.place{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:center}.chip.sound{background:#fff}.btn{border:var(--line);background:var(--butter);border-radius:16px;box-shadow:var(--shadow);font-weight:800;font-size:17px;min-height:52px;padding:10px 14px}.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.btn.primary{background:#ef8b4c}.btn.good{background:#8fd18a}.btn.ghost{background:#fff}.btn.tiny{min-height:44px;padding:8px 12px;box-shadow:3px 3px 0 var(--ink);font-size:15px}.btn.pressed{background:#ffe29a}.btn:disabled{opacity:.55;box-shadow:none;cursor:default;transform:none}.btn.giant{width:calc(100% - 16px);margin:0 8px 8px;min-height:68px;font-size:22px}.stack-screen,.town-screen,.hammer-screen,.end-screen,.title-screen{flex:1;min-height:0;display:flex;flex-direction:column}.title-screen{align-items:center;justify-content:center;text-align:center;padding:12px 18px 108px;background:linear-gradient(#9fd4ef,#f6e7c1 62%,#8fbf6a);gap:4px;position:relative}.title-town{position:absolute;left:0;right:0;bottom:0;height:100px;pointer-events:none}.title-town svg{width:100%;height:100%;display:block}.eyebrow{margin:0;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px}.logo{margin:0;font-weight:900;font-size:clamp(52px,16vw,74px);letter-spacing:-1px;color:#fffaf2;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 #e07a3d;line-height:.95}.for{margin:0 0 4px;font-weight:700}.title-hal svg{width:150px;height:180px}.title-actions{width:min(100%,280px);display:flex;flex-direction:column;gap:8px}.confirm-copy{margin:0;font-weight:700}.town-screen{background:#cfe8f6}.map{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}.map:before{content:"";position:absolute;left:16px;top:0;bottom:0;width:12px;background:#e6d3b0;border-left:3px solid var(--ink);border-right:3px solid var(--ink);z-index:2;pointer-events:none}.hood{appearance:none;flex:1;min-height:0;width:100%;border:0;border-bottom:3px solid var(--ink);padding:0;position:relative;overflow:hidden;text-align:left;background:#f2b48a}.hood[data-grade=D]{background:#d7f0e4}.hood[data-grade=C]{background:#f8d7a8}.hood[data-grade=B]{background:#c5e8f8}.hood[data-grade=A]{background:#fbe7a2}.skyline,.skyline svg{width:100%;height:100%;display:block}.skyline{position:absolute;inset:0}.skyline svg{object-fit:cover}.hood-plate{position:absolute;left:36px;right:8px;bottom:6px;z-index:3;display:flex;gap:8px;align-items:center;background:#fff7ecf2;border:var(--line);border-radius:14px;padding:5px 8px;box-shadow:3px 3px 0 var(--ink)}.hood-copy{display:flex;flex-direction:column;min-width:0}.hood-copy strong{font-size:15px}.hood-copy em{font-style:normal;font-size:11px;font-weight:700;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grade{width:32px;height:32px;flex:none;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:10px;font-weight:900;background:#d4653c;color:#fffaf2}.grade[data-grade=D]{background:#7d9a57}.grade[data-grade=C]{background:#e0a106;color:var(--ink)}.grade[data-grade=B]{background:#3c86b5}.grade[data-grade=A]{background:#c6a15a;color:var(--ink)}.hood.locked .skyline{filter:grayscale(.75) brightness(.9)}.hood.shake{animation:shake .38s linear}.hal-bar{flex:none;display:flex;gap:8px;align-items:center;padding:8px;background:var(--paper);border-top:var(--line)}.hal-bar svg{width:64px;height:78px;flex:none}.hal-bar.slim svg{width:54px;height:66px}.bubble{margin:0;flex:1;background:#fff;border:var(--line);border-radius:16px;padding:8px 10px;font-weight:700;font-size:14px;line-height:1.3;box-shadow:3px 3px 0 var(--ink)}.resume{flex:none;margin:8px 8px 0;border:var(--line);background:#ffe29a;border-radius:14px;box-shadow:var(--shadow);font-weight:800;min-height:44px;padding:8px 12px}.topbar{flex:none;display:flex;gap:8px;align-items:center;padding:8px;background:var(--paper);border-bottom:var(--line)}.topbar h1{margin:0;font-size:18px;line-height:1.1}.sub{margin:2px 0 0;font-size:12px;font-weight:700;opacity:.75}.topbar .sub{margin:0}.scroller{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px;-webkit-overflow-scrolling:touch}.house-card{width:100%;display:flex;gap:8px;text-align:left;background:#fff;border:var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;margin-bottom:10px;min-height:104px}.house-card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.mini{width:112px;flex:none;border-radius:10px;overflow:hidden;border:2px solid var(--ink);background:#cfe8f6}.mini svg{width:100%;height:78px;display:block}.house-copy{display:flex;flex-direction:column;gap:2px;min-width:0}.house-copy strong{font-size:16px}.house-copy em{font-style:normal;font-size:12px;font-weight:700}.house-copy b{font-size:18px}.house-copy b.pricey{color:var(--bad)}.house-copy small{font-weight:700;color:#3d5a44}.hero{border:var(--line);border-radius:16px;overflow:hidden;background:#cfe8f6;margin-bottom:8px}.hero svg{width:100%;height:auto;display:block}.hero.compact{margin:8px 8px 0;flex:none;height:168px;overflow:hidden}.hero.compact svg{width:100%;height:100%;max-height:none;display:block}.story{margin:0 0 8px;font-weight:700}.statgrid{display:grid;grid-template-columns:1fr;gap:6px}.statgrid div{background:#fff;border:var(--line);border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;font-weight:800}.statgrid span{font-weight:700;font-size:13px}.fine{margin:8px 0;font-size:12px;font-weight:700;opacity:.7}.hal-bar.static{border:var(--line);border-radius:16px;margin-top:8px}.banner{margin:8px 8px 0;padding:8px 10px;border:var(--line);border-radius:12px;font-weight:800;font-size:14px;background:#fff}.banner.good{background:#e5f8df}.banner.bad{background:#ffe1e1;color:var(--bad)}.repairs{display:flex;flex-direction:column;gap:8px}.repair{width:100%;display:flex;gap:8px;align-items:center;text-align:left;background:#fff;border:var(--line);border-radius:14px;box-shadow:3px 3px 0 var(--ink);min-height:64px;padding:8px}.repair:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.repair.done{background:#e5f8df;box-shadow:none}.repair.short{background:#f3efe8;box-shadow:none}.repair.suggested{outline:3px solid #e07a3d;background:#fff6df}.ricon{flex:none;width:36px;height:36px}.rcopy{flex:1;min-width:0;display:flex;flex-direction:column}.rcopy strong{font-size:15px}.rcopy small{font-weight:700;font-size:12px}.rgo{flex:none;font-weight:900;font-size:13px;border:2px solid var(--ink);border-radius:999px;padding:4px 8px;background:var(--butter)}.repair.done .rgo{background:#8fd18a}.repair.short .rgo{background:#eee}.footer{flex:none;display:flex;gap:8px;padding:8px;background:var(--paper);border-top:var(--line)}.footer .btn{flex:1}.hammer-screen{background:#f6e7c1;padding-top:8px}.hammer-stage{flex:1;min-height:180px;position:relative;margin:0 8px;display:flex}.house-wrap{width:100%;height:100%;border:var(--line);border-radius:18px;overflow:hidden;background:#f2b48a}.house-wrap svg{width:100%;height:100%;display:block}.particle-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}.whack{position:absolute;left:50%;top:12px;transform:translate(-50%);margin:0;background:#fff;border:var(--line);border-radius:999px;padding:4px 10px;font-weight:900;box-shadow:3px 3px 0 var(--ink)}.hammer-meta{flex:none;display:flex;gap:8px;align-items:center;padding:8px}.hammer-hal svg{width:72px;height:88px}.hammer-meta h1{margin:0;font-size:20px}.hammer-meta p{margin:0;font-weight:700;font-size:13px}.pips{display:flex;gap:5px;justify-content:center;padding:0 8px 8px;flex:none}.pip{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:block}.pip.on{background:#ef8b4c}.particle{position:absolute;width:8px;height:8px;border-radius:2px;animation:fly .5s ease-out forwards}.house-wrap.hit{animation:hit .14s linear}.offer,button.offer{width:100%;display:block;text-align:left;border:var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px;margin-bottom:10px;background:#fff;min-height:120px}button.offer:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.offer.investor{background:#e7f2f8}.offer.retail{background:#fff4d2}.offer.love{background:#ffe1ea}.offer.off{background:#eeeae4;box-shadow:none}.offer h2{margin:0 0 4px;font-size:18px}.offer p{margin:0 0 6px;font-weight:700;font-size:14px}.stamp{display:inline-block;border:2px solid var(--bad);color:var(--bad);border-radius:8px;padding:2px 6px;font-weight:900}.offer-nums{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:13px;font-weight:700}.offer-nums b{font-size:15px}.offer-nums .up b{color:var(--good)}.offer-nums .down b{color:var(--bad)}.breakdown .rowline{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-weight:800}.breakdown .minor{font-weight:700;font-size:13px;opacity:.8}.breakdown .total{border-top:var(--line);margin-top:4px;padding-top:8px;font-size:20px}.end-screen{align-items:center;text-align:center;padding:16px;gap:8px;position:relative;overflow:hidden;justify-content:center}.end-screen.win{background:linear-gradient(#fff4c2,#f6e7c1 40%,#8fbf6a)}.end-screen.lose{background:linear-gradient(#d9dde3,#c9b8a4)}.end-hal svg{width:140px;height:168px}.end-screen h1{margin:0;font-size:32px;line-height:1}.end-screen p{margin:0;font-weight:700;max-width:34ch}.stats{list-style:none;padding:0;margin:4px 0;font-weight:800}.stats li{margin:2px 0}.end-screen .btn{width:min(100%,280px)}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;left:calc(var(--i) * 6.2%);top:-12px;width:8px;height:14px;background:hsl(calc(var(--i) * 28),75%,55%);border:1px solid var(--ink);animation:fall 1.6s linear infinite;animation-delay:calc(var(--i) * -.11s)}.debug-bar{flex:none;display:flex;gap:6px;padding:6px;background:#241c16}.debug-bar button{flex:1;min-height:36px;border-radius:10px;border:2px solid #fff7ec;background:#3a3228;color:#fff7ec;font-weight:800;font-size:12px}@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}@keyframes hit{25%{transform:translate(-3px,1px) rotate(-.4deg)}50%{transform:translate(3px,-1px) rotate(.4deg)}to{transform:none}}@keyframes shake{20%{transform:translate(-4px)}40%{transform:translate(4px)}60%{transform:translate(-3px)}80%{transform:translate(2px)}}@keyframes zoom-in{to{transform:scale(2.5);opacity:0}}@keyframes fade-back{to{opacity:0;transform:scale(.96)}}.hood.is-target{animation:zoom-in .46s ease-in forwards;z-index:4;transform-origin:center}.map.is-zooming .hood:not(.is-target){animation:fade-back .46s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(200deg)}}@media(min-width:1100px){#game{height:calc(100% - 32px);margin-top:16px;max-width:440px;border:4px solid var(--ink);border-radius:28px;box-shadow:10px 10px #241c1640}#desk{display:block;position:fixed;left:max(12px,calc(50% - 470px));bottom:24px;width:230px;z-index:2}.desk-card{background:var(--paper);border:var(--line);border-radius:20px;box-shadow:var(--shadow);padding:10px;text-align:center}.desk-mark{margin:0;font-weight:900;font-size:22px}.desk-card svg{width:180px;height:210px}.desk-line{margin:0;font-weight:700;font-size:14px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}</style>
+  </head>
+  <body>
+    <div id="desk"></div>
+    <div id="game"></div>
+  </body>
+</html>
