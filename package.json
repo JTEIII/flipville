@@ -1,0 +1,13 @@
+{
+  "name": "flipville",
+  "version": "5.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/v51.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
+}
